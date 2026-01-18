@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeManagementSystem.Server.Controllers
 {
+    [Route("api")]
     public class DataController : Controller
     {
         [HttpGet("departments")]

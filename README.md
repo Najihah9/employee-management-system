@@ -17,7 +17,8 @@ The system allows users to create, view, edit, and delete employees.
 - SQL Server
 
 **Setup**
-Backend
+
+- Backend
 1. Update the connection string in appsettings.json
 2. Run the backend:
 ```
@@ -25,7 +26,7 @@ dotnet restore
 dotnet run
 ```
 
-Frontend
+- Frontend
 1. Install dependencies:
 
 ```

@@ -1,0 +1,10 @@
+<div class="container mt-4" *ngIf="employee">
+  <h2>Employee Details</h2>
+  <ul class="list-group text-start">
+    <li class="list-group-item"><strong>Name:</strong> {{employee.name}}</li>
+    <li class="list-group-item"><strong>Email:</strong> {{employee.email}}</li>
+    <li class="list-group-item"><strong>Department:</strong> {{employee.department}}</li>
+    <li class="list-group-item"><strong>Position:</strong> {{employee.position}}</li>
+  </ul>
+  <a class="btn btn-secondary mt-3" routerLink="/list">Back to List</a>
+</div>

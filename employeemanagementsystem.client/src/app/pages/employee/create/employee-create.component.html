@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <h2>Add Employee</h2>
+  <form [formGroup]="employeeForm" (ngSubmit)="save()">
+    <div class="row g-3 mb-3 justify-content-start">
+      <div class="col-md-3">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" formControlName="name">
+        <div *ngIf="employeeForm.get('name')?.touched && employeeForm.get('name')?.invalid" class="text-danger small">
+          Name is required (min 3 characters)
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" formControlName="email">
+        <div *ngIf="employeeForm.get('email')?.touched && employeeForm.get('email')?.invalid" class="text-danger small">
+          Valid email is required
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Department</label>
+        <select class="form-select" formControlName="department">
+          <option value="">Select Department</option>
+          <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+        </select>
+        <div *ngIf="employeeForm.get('department')?.touched && employeeForm.get('department')?.invalid" class="text-danger small">
+          Department is required
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Position</label>
+        <select class="form-select" formControlName="position">
+          <option value="">Select Position</option>
+          <option *ngFor="let pos of positions" [value]="pos">{{ pos }}</option>
+        </select>
+        <div *ngIf="employeeForm.get('position')?.touched && employeeForm.get('position')?.invalid" class="text-danger small">
+          Position is required
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary ms-2" routerLink="/list">Cancel</a>
+  </form>
+</div>

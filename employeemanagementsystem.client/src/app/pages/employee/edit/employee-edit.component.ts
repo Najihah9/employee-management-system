@@ -4,6 +4,7 @@ import { EmployeeService } from '../../../services/employee.service';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ConstantService } from '../../../services/constant.service';
 
 @Component({
   selector: 'app-employee-edit',
@@ -18,18 +19,22 @@ export class EmployeeEditComponent implements OnInit {
   employeeForm!: FormGroup;
   id = 0;
 
-  departments = ['HR', 'Finance', 'IT', 'Marketing', 'Operations'];
-  positions = ['Manager', 'Executive', 'Staff', 'Intern'];
+  departments = [];
+  positions = [];
 
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private employeeService: EmployeeService,
+    private constantService: ConstantService,
     private router: Router,
     private spinner: NgxSpinnerService
   ) { }
 
   ngOnInit(): void {
+    this.getDepartments();
+    this.getPositions();
+
     this.id = +this.route.snapshot.params['id'];
     
     this.employeeForm = this.fb.group({
@@ -72,6 +77,18 @@ export class EmployeeEditComponent implements OnInit {
         console.error('Update failed', err);
         alert('Failed to update employee');
       }
+    });
+  }
+
+  getDepartments() {
+    this.constantService.departments().subscribe((result: any[]) => {
+      this.departments = result;
+    });
+  }
+
+  getPositions() {
+    this.constantService.positions().subscribe((result: any[]) => {
+      this.positions = result;
     });
   }
 }

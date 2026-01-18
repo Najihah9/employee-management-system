@@ -4,6 +4,7 @@ import { EmployeeService } from '../../../services/employee.service';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { ConstantService } from '../../../services/constant.service';
 
 @Component({
   selector: 'app-employee-create',
@@ -17,17 +18,20 @@ import { NgxSpinnerService } from 'ngx-spinner';
 export class EmployeeCreateComponent implements OnInit {
   employeeForm!: FormGroup;
 
-  departments = ['HR', 'Finance', 'IT', 'Marketing', 'Operations'];
-  positions = ['Manager', 'Executive', 'Staff', 'Intern'];
+  departments = [];
+  positions = [];
 
   constructor(
     private fb: FormBuilder,
     private employeeService: EmployeeService,
+    private constantService: ConstantService,
     private router: Router,
     private spinner: NgxSpinnerService
   ) { }
 
   ngOnInit() {
+    this.getDepartments();
+    this.getPositions();
     this.employeeForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
@@ -65,6 +69,18 @@ export class EmployeeCreateComponent implements OnInit {
           alert('Failed to create employee');
         }
       });
+    });
+  }
+
+  getDepartments() {
+    this.constantService.departments().subscribe((result: any[]) => {
+      this.departments = result;
+    });
+  }
+
+  getPositions() {
+    this.constantService.positions().subscribe((result: any[]) => {
+      this.positions = result;
     });
   }
 }

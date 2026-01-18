@@ -1,2 +1,0 @@
-C:\Users\Blue Oceands-\source\repos\EmployeeManagementSystem\employeemanagementsystem.client\obj\Debug\employeemanagementsystem.client.esproj.CoreCompileInputs.cache
-C:\Users\mhanifazmi\Downloads\EMS_Najihah\EMS_Najihah\EmployeeManagementSystem\employeemanagementsystem.client\obj\Debug\employeemanagementsystem.client.esproj.CoreCompileInputs.cache
